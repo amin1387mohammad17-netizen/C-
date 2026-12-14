@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.AccessControl;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace ConsoleApp1
@@ -11,83 +13,56 @@ namespace ConsoleApp1
     {
         static void Main(string[] args)
         {
+            Console.WriteLine("Please enter the target number");
+            object target = Console.ReadLine();
 
-            Customer customer1 = new Customer()
-            {
-                Id = 100,
-                Name = "Test1",
-                Salary = 1000,
-                Type = "testType1",
-            };
-            Customer customer2 = new Customer()
-            {
-                Id = 200,
-                Name = "Test2",
-                Salary = 2000,
-                Type = "testType2",
-
-            };
-            Customer customer3 = new Customer()
-            {
-                Id = 300,
-                Name = "Test3",
-                Salary = 3000,
-                Type = "testType3",
-
-            };
-            Customer customer4 = new Customer()
-            {
-                Id = 400,
-                Name = "Test4",
-                Salary = 4000,
-                Type = "testType4",
-
-            };
-
-            //List<Customer> list = new List<Customer>();
-            //list.Add(customer1);
-            //list.Add(customer2);
-
-            //List<Customer> list2 = new List<Customer>();
-            //list2.Add(customer3);
-            //list2.Add(customer4);
-
-            //list.AddRange(list2);
-            //foreach (Customer item in list)
-            //{
-            //    Console.WriteLine("Id = {0} , Name = {1} , Salary = {2} , Type = {3}", item.Id, item.Name, item.Salary , item.Type);
-            //}
-
-            //List<Customer> customers = new List<Customer>();
-            //customers.Add(customer1);
-            //customers.Add(customer2);
-            //customers.Add(customer3);
-            //Customer c = customers[0];
-            //foreach (Customer item in customers)
-            //{
-            //    Console.WriteLine("Id = {0} , Name = {1} , Salary = {2}" , item.Id , item.Name , item.Salary);
-            //}
-
+            Number number = new Number();
+            ParameterizedThreadStart parameterizedThreadStart = new ParameterizedThreadStart(number.PrintNumbers);
+            Thread T1 = new Thread(parameterizedThreadStart);
+            T1.Start(target);
         }
-        public class SortByName : IComparer<Customer>
+    
+    }
+        class Number
+    {
+        public void PrintNumbers(object target)
         {
-            public int Compare(Customer x, Customer y)
+            int number = 0;
+            if(int.TryParse(target.ToString(), out number)) {
+            for (int i = 1; i <= number; i++)
             {
-                return x.Name.CompareTo(y.Name);
+                Console.WriteLine(i);
             }
+             }
         }
-        public class Customer : IComparable<Customer>
-        {
-            public int Id { get; set; }
-            public string Name { get; set; }
-            public int Salary { get; set; }
-            public string Type { get; set; }
-            public int CompareTo(Customer other)
-            {
-                return this.Salary.CompareTo(other.Salary);
-            }
-        }
-        
-        
     }
 }
+
+//var therad1 = new Thread(Thread1);
+//var therad2 = new Thread(Thread2);
+//var therad3 = new Thread(Thread3);
+//therad1.Start();
+//therad2.Start();
+//therad3.Start();
+
+//public static void Thread1()
+//{
+//    for (int i = 0; i < 50; i++)
+//    {
+//        Console.WriteLine("Items1 = " + i);
+//    }
+//}
+//public static void Thread2()
+//{
+//    for (int i = 0; i < 50; i++)
+//    {
+//        Console.WriteLine("Items2 = " +i);
+//    }
+//}
+//public static void Thread3()
+//{
+//    for (int i = 0; i < 50; i++)
+//    {
+//        Console.WriteLine("Items3 = " + i);
+//    }
+//}
