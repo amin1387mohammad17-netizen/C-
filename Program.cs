@@ -11,29 +11,34 @@ namespace ConsoleApp1
 {
     internal class Program
     {
+        public delegate void Sum(int sum);
         static void Main(string[] args)
         {
             Console.WriteLine("Please enter the target number");
-            object target = Console.ReadLine();
+            int target = Convert.ToInt32( Console.ReadLine());
 
-            Number number = new Number();
-            ParameterizedThreadStart parameterizedThreadStart = new ParameterizedThreadStart(number.PrintNumbers);
-            Thread T1 = new Thread(parameterizedThreadStart);
+            Number number = new Number(target);
+            //ParameterizedThreadStart parameterizedThreadStart = new ParameterizedThreadStart(number.PrintNumbers);
+            Thread T1 = new Thread(number.PrintNumbers);
             T1.Start(target);
         }
     
     }
         class Number
     {
+        private int _target;
+        public Number(int target)
+        { 
+            this._target = target; 
+        }
         public void PrintNumbers(object target)
         {
-            int number = 0;
-            if(int.TryParse(target.ToString(), out number)) {
-            for (int i = 1; i <= number; i++)
+            
+            for (int i = 1; i <= _target; i++)
             {
                 Console.WriteLine(i);
             }
-             }
+             
         }
     }
 }
