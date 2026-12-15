@@ -9,36 +9,49 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
+    public delegate void Sum(int sum);
     internal class Program
     {
-        public delegate void Sum(int sum);
+        public static void PrintNumbers(int sum)
+        {
+            Console.WriteLine("sum of numbers = " + sum);
+        }
+        
         static void Main(string[] args)
         {
             Console.WriteLine("Please enter the target number");
             int target = Convert.ToInt32( Console.ReadLine());
 
-            Number number = new Number(target);
+            Sum callback = new Sum(PrintNumbers);
+
+            Number number = new Number(target , callback);
             //ParameterizedThreadStart parameterizedThreadStart = new ParameterizedThreadStart(number.PrintNumbers);
-            Thread T1 = new Thread(number.PrintNumbers);
-            T1.Start(target);
+            Thread T1 = new Thread(new ThreadStart(number.PrintSumOfNumbers));
+            T1.Start();
         }
     
     }
         class Number
     {
-        private int _target;
-        public Number(int target)
+         int _target;
+        Sum _sum1;
+        public Number(int target , Sum sum)
         { 
-            this._target = target; 
+            this._target = target;
+            this._sum1 = sum;
         }
-        public void PrintNumbers(object target)
+        public void PrintSumOfNumbers()
         {
-            
+            int sum = 0;
             for (int i = 1; i <= _target; i++)
             {
-                Console.WriteLine(i);
+                sum = sum + i;
             }
-             
+            if (_sum1 != null)
+            {
+                _sum1(sum);
+            }
+
         }
     }
 }
