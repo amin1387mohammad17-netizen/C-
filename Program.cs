@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.ConstrainedExecution;
 using System.Security.AccessControl;
 using System.Text;
 using System.Threading;
@@ -9,78 +10,76 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
-    public delegate void Sum(int sum);
+    //public delegate int Arithmetic(int x, int y);
+    //public delegate void MessageDelegate(string message);
+
     internal class Program
     {
-        public static void PrintNumbers(int sum)
+        static void Main()
         {
-            Console.WriteLine("sum of numbers = " + sum);
-        }
-        
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Please enter the target number");
-            int target = Convert.ToInt32( Console.ReadLine());
+            int[] Num = { 52, 8, 4, 7, 5, 84, 97, 94, 1 };
 
-            Sum callback = new Sum(PrintNumbers);
+            var q = from x in Num select x;
+            var q1 = Num.Select(x => x.ToString()).OrderBy(x=>x);
+            var qs = Num.OrderByDescending(x => x);
 
-            Number number = new Number(target , callback);
-            //ParameterizedThreadStart parameterizedThreadStart = new ParameterizedThreadStart(number.PrintNumbers);
-            Thread T1 = new Thread(new ThreadStart(number.PrintSumOfNumbers));
-            T1.Start();
-        }
-    
-    }
-        class Number
-    {
-         int _target;
-        Sum _sum1;
-        public Number(int target , Sum sum)
-        { 
-            this._target = target;
-            this._sum1 = sum;
-        }
-        public void PrintSumOfNumbers()
-        {
-            int sum = 0;
-            for (int i = 1; i <= _target; i++)
+            foreach (var item in qs)
             {
-                sum = sum + i;
-            }
-            if (_sum1 != null)
-            {
-                _sum1(sum);
+                Console.WriteLine(item);
             }
 
+            int result = Num.Max();
+            Console.WriteLine("Maximum = " + result);
+
+            int result1 = Num.Min();
+            Console.WriteLine("Minimum = " + result1);
+
+            double Sum = Num.Sum();
+            Console.WriteLine("Sum = " + Sum);
+
+            double j = 0;
+            foreach (double item in Num)
+            {
+                j = item + j;
+            }
+            Console.WriteLine("Sum of Loop = " + j);
+
+            int Count = Num.Count();
+            Console.WriteLine("Count = " + Count);
+
+            double Avg = Num.Average();
+            Console.WriteLine("AVG = " + Avg);
+
+
+
         }
+
     }
+  
 }
 
-//var therad1 = new Thread(Thread1);
-//var therad2 = new Thread(Thread2);
-//var therad3 = new Thread(Thread3);
-//therad1.Start();
-//therad2.Start();
-//therad3.Start();
+//int[] Num = { 52, 8, 4, 7, 5, 84, 97, 94, 1 };
 
-//public static void Thread1()
+//int result = Num.Max();
+//Console.WriteLine("Maximum = " + result);
+
+//int result1 = Num.Min();
+//Console.WriteLine("Minimum = " + result1);
+
+//double Sum = Num.Sum();
+//Console.WriteLine("Sum = " + Sum);
+
+//double j = 0;
+//foreach (double item in Num)
 //{
-//    for (int i = 0; i < 50; i++)
-//    {
-//        Console.WriteLine("Items1 = " + i);
-//    }
+//    j = item + j;
 //}
-//public static void Thread2()
-//{
-//    for (int i = 0; i < 50; i++)
-//    {
-//        Console.WriteLine("Items2 = " +i);
-//    }
-//}
-//public static void Thread3()
-//{
-//    for (int i = 0; i < 50; i++)
-//    {
-//        Console.WriteLine("Items3 = " + i);
-//    }
-//}
+//Console.WriteLine("Sum of Loop = " + j);
+
+//int Count = Num.Count();
+//Console.WriteLine("Count = " + Count);
+
+//double Avg = Num.Average();
+//Console.WriteLine("AVG = " + Avg);
+
+
